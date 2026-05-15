@@ -1,0 +1,15 @@
+---
+- name: Test playbook
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Install curl
+      dnf:
+        name: sl
+        state: present
+
+    - name: Create a test file
+      copy:
+        content: "Hello from AWX!\n"
+        dest: /tmp/awx-test123.txt
